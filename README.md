@@ -1,6 +1,6 @@
 # Measles in Sierra Leone, 2019 to 2023: a semi-synthetic teaching file
 
-A worked example for [Fieldwork](https://github.com/digital-twin-ph/fieldwork): four workflows over the data, built
+A worked example for [Fieldwork](https://github.com/fieldwork-app/fieldwork): four workflows over the data, built
 from its manual.
 
 **This is not surveillance data, and no row is a person.** It is made from a measles line list that the Sierra Leone
