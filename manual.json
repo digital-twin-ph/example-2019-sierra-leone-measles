@@ -871,8 +871,8 @@
      "select": "country"
     },
     {
-     "click": "#edit-study-area",
-     "label": "Select area on map",
+     "click": "#configure-step",
+     "label": "Configure…",
      "opens": "Choose your study area"
     },
     {
@@ -1414,8 +1414,8 @@
      "select": "districts"
     },
     {
-     "click": "#edit-study-area",
-     "label": "Select area on map",
+     "click": "#configure-step",
+     "label": "Configure…",
      "opens": "Choose your study area"
     },
     {
