@@ -29,7 +29,7 @@ const steps={
     {choose:'table-shape',label:'Shape of the file',value:'long',shown:'Long',dialog:'Tabular data'},
     {choose:'table-value',label:'Value column',value:AGE,dialog:'Tabular data'},
     // THIRTY-ONE COLUMNS: the key columns are chosen in their own dialog, by name.
-    {click:'#table-keys-choose',label:'Choose key columns\u2026',dialog:'Tabular data',opens:'Key columns'},
+    {click:'#table-keys-choose',label:'Include these columns\u2026',dialog:'Tabular data',opens:'Key columns'},
     {fill:'table-keys-paste',label:'Columns to keep, pasted or typed',value:KEYS.join(', '),dialog:'Key columns'},
     {click:'#table-keys-keep',label:'Keep these',dialog:'Key columns'},
     {click:'#table-keys-done',label:'Done',dialog:'Key columns'},
