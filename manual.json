@@ -1491,7 +1491,7 @@
     {
      "choose": "join-key",
      "label": "Column naming each part",
-     "value": "group",
+     "value": "district",
      "dialog": "Join a table to the study area"
     },
     {

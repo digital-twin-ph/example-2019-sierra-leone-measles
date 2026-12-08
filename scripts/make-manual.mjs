@@ -257,7 +257,7 @@ workflows.push({name:'Where were cases most frequent for the people living there
   {connect:{from:'rate',to:'shaded',port:'records'}},
   {connect:{from:'districts',to:'shaded',port:'area'}},
   {select:'shaded'},
-  {choose:'join-key',label:'Column naming each part',value:'group'},
+  {choose:'join-key',label:'Column naming each part',value:'district'},
   {add:'map_output',as:'map'},
   {connect:{from:'shaded',to:'map',port:'polygons'}},
   {select:'map'},
