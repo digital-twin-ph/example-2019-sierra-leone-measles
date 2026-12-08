@@ -76,7 +76,7 @@ workflows.push({name:'How did the outbreak unfold, month by month?',steps:[
   {click:'#config-apply',label:'Apply',dialog:'Cases by period'},
   {click:'#add-series-chart',label:'Add epidemic curve',as:'curve'},
   {select:'curve'},
-  {fill:'chart-label',label:'Results tab name',value:'Epidemic curve'},
+  {fill:'chart-label',label:'Label',value:'Epidemic curve'},
   {click:'#configure-step',label:'Configure…',opens:'Chart'},
   {fill:'chart-title',label:'Chart title',value:'Suspected measles cases by month of onset, Sierra Leone, 2019 to 2023'},
   {fill:'chart-subtitle',label:'Subtitle / context',value:'Every notified suspected case with an onset date in 2019 to 2023. Semi-synthetic: each date moved by up to a week, so a case near a month boundary may sit in the next.'},
@@ -262,7 +262,7 @@ workflows.push({name:'Where were cases most frequent for the people living there
   {add:'map_output',as:'map'},
   {connect:{from:'shaded',to:'map',port:'polygons'}},
   {select:'map'},
-  {fill:'map-label',label:'Results tab name',value:'Cases per 100,000 by district'},
+  {fill:'map-label',label:'Label',value:'Cases per 100,000 by district'},
   {run:true},
   {see:'each of the 16 districts shaded by its cases per 100,000, the key printing its classes',check:'Cases per 100,000 by district'}]});
 
@@ -299,12 +299,12 @@ workflows.push({name:'Who were the cases?',steps:[
   ...ageBand(4,[['notLessThan','is at least',15]],'15 and over'),
   {click:'#rule-editor #config-apply',label:'Apply',dialog:'Apply ruleset'},
   {add:'table_output',as:'banded'},{connect:{from:'ages',to:'banded',port:'table'}},
-  {select:'banded'},{fill:'table-label',label:'Results tab name',value:'Each case with its age band'},
+  {select:'banded'},{fill:'table-label',label:'Label',value:'Each case with its age band'},
   {run:true},
   {note:'Count the cases by age band and sex, and draw one panel per sex.'},
   ...steps.countBy({as:'byAgeSex',from:'ages',keep:['age_band','Sex']}),
   {add:'chart_output',as:'profile'},{connect:{from:'byAgeSex',to:'profile',port:'records'}},{select:'profile'},
-  {fill:'chart-label',label:'Results tab name',value:'Cases by age and sex'},
+  {fill:'chart-label',label:'Label',value:'Cases by age and sex'},
   {click:'#configure-step',label:'Configure…',opens:'Chart'},
   {choose:'chart-key-column',label:'Category column',value:'age_band',dialog:'Chart'},
   {choose:'chart-panels-by',label:'One panel per',value:'Sex',dialog:'Chart'},
@@ -315,7 +315,7 @@ workflows.push({name:'Who were the cases?',steps:[
   {note:'And the cases by sex alone.'},
   ...steps.countBy({as:'bySex',from:'cases',keep:['Sex']}),
   {add:'table_output',as:'sexes'},{connect:{from:'bySex',to:'sexes',port:'table'}},
-  {select:'sexes'},{fill:'table-label',label:'Results tab name',value:'Cases by sex'},
+  {select:'sexes'},{fill:'table-label',label:'Label',value:'Cases by sex'},
   {run:true},
   {see:'most cases under 5, in about equal numbers of boys and girls',check:'Cases by age and sex'}]});
 

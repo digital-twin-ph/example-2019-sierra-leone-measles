@@ -281,7 +281,7 @@
     },
     {
      "fill": "chart-label",
-     "label": "Results tab name",
+     "label": "Label",
      "value": "Epidemic curve"
     },
     {
@@ -1522,7 +1522,7 @@
     },
     {
      "fill": "map-label",
-     "label": "Results tab name",
+     "label": "Label",
      "value": "Cases per 100,000 by district"
     },
     {
@@ -1966,7 +1966,7 @@
     },
     {
      "fill": "table-label",
-     "label": "Results tab name",
+     "label": "Label",
      "value": "Each case with its age band"
     },
     {
@@ -2031,7 +2031,7 @@
     },
     {
      "fill": "chart-label",
-     "label": "Results tab name",
+     "label": "Label",
      "value": "Cases by age and sex"
     },
     {
@@ -2132,7 +2132,7 @@
     },
     {
      "fill": "table-label",
-     "label": "Results tab name",
+     "label": "Label",
      "value": "Cases by sex"
     },
     {
