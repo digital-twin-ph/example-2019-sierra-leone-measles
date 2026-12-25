@@ -107,7 +107,7 @@
      "dialog": "Tabular data"
     },
     {
-     "click": "#table-save",
+     "click": "#table-dialog #config-apply",
      "label": "Apply",
      "dialog": "Tabular data"
     },
@@ -410,7 +410,7 @@
      "dialog": "Tabular data"
     },
     {
-     "click": "#table-save",
+     "click": "#table-dialog #config-apply",
      "label": "Apply",
      "dialog": "Tabular data"
     },
@@ -866,29 +866,29 @@
     {
      "click": "#configure-step",
      "label": "Configure…",
-     "opens": "Choose your study area"
+     "opens": "Study area"
     },
     {
      "click": "#area-boundary-source summary",
      "label": "Use an administrative boundary",
-     "dialog": "Choose your study area"
+     "dialog": "Study area"
     },
     {
      "fill": "area-iso",
      "label": "Country",
      "value": "Sierra Leone",
-     "dialog": "Choose your study area"
+     "dialog": "Study area"
     },
     {
      "choose": "area-adm",
      "label": "Level",
      "value": "ADM0",
-     "dialog": "Choose your study area"
+     "dialog": "Study area"
     },
     {
      "click": "#area-boundary-check",
      "label": "Check this level",
-     "dialog": "Choose your study area"
+     "dialog": "Study area"
     },
     {
      "pick": "area-boundary-pick",
@@ -896,17 +896,17 @@
      "values": [
       "Republic of Sierra Leone"
      ],
-     "dialog": "Choose your study area"
+     "dialog": "Study area"
     },
     {
      "click": "#area-boundary-use",
      "label": "Use the selected units",
-     "dialog": "Choose your study area"
+     "dialog": "Study area"
     },
     {
-     "click": "#area-apply",
-     "label": "Apply study area",
-     "dialog": "Choose your study area"
+     "click": "#area-dialog #config-apply",
+     "label": "Apply",
+     "dialog": "Study area"
     },
     {
      "add": "map_output",
@@ -1055,7 +1055,7 @@
      "dialog": "Tabular data"
     },
     {
-     "click": "#table-save",
+     "click": "#table-dialog #config-apply",
      "label": "Apply",
      "dialog": "Tabular data"
     },
@@ -1118,7 +1118,7 @@
      "dialog": "Tabular data"
     },
     {
-     "click": "#table-save",
+     "click": "#table-dialog #config-apply",
      "label": "Apply",
      "dialog": "Tabular data"
     },
@@ -1409,25 +1409,25 @@
     {
      "click": "#configure-step",
      "label": "Configure…",
-     "opens": "Choose your study area"
+     "opens": "Study area"
     },
     {
      "click": "#area-file-source summary",
      "label": "Use a boundary file you already have",
-     "dialog": "Choose your study area"
+     "dialog": "Study area"
     },
     {
      "fill": "area-file-name-key",
      "label": "Property holding each boundary’s name",
      "value": "adm2_name",
-     "dialog": "Choose your study area"
+     "dialog": "Study area"
     },
     {
      "file": "area-file-input",
      "label": "Choose a GeoJSON file…",
      "path": "data/districts-cod-ab.geojson",
      "repo": true,
-     "dialog": "Choose your study area"
+     "dialog": "Study area"
     },
     {
      "pick": "area-boundary-pick",
@@ -1450,17 +1450,17 @@
       "Western Area Rural",
       "Western Area Urban"
      ],
-     "dialog": "Choose your study area"
+     "dialog": "Study area"
     },
     {
      "click": "#area-boundary-use",
      "label": "Use the selected units",
-     "dialog": "Choose your study area"
+     "dialog": "Study area"
     },
     {
-     "click": "#area-apply",
-     "label": "Apply study area",
-     "dialog": "Choose your study area"
+     "click": "#area-dialog #config-apply",
+     "label": "Apply",
+     "dialog": "Study area"
     },
     {
      "add": "join_table_to_area",
@@ -1614,7 +1614,7 @@
      "dialog": "Tabular data"
     },
     {
-     "click": "#table-save",
+     "click": "#table-dialog #config-apply",
      "label": "Apply",
      "dialog": "Tabular data"
     },
