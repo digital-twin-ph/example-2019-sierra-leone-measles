@@ -249,7 +249,7 @@ workflows.push({name:'Where were cases most frequent for the people living there
   {click:'#edit-study-area',label:'Select area on map',opens:'Study area'},
   {click:'#area-file-source summary',label:'Use a boundary file you already have',dialog:'Study area'},
   {fill:'area-file-name-key',label:'Property holding each boundary’s name',value:'adm2_name',dialog:'Study area'},
-  {file:'area-file-input',label:'Choose a GeoJSON file…',path:'data/districts-cod-ab.geojson',repo:true,dialog:'Study area'},
+  {file:'area-file-input',label:'Choose a boundary file…',path:'data/districts-cod-ab.geojson',repo:true,dialog:'Study area'},
   {pick:'area-boundary-pick',label:'Units',values:DISTRICTS,dialog:'Study area'},
   {click:'#area-boundary-use',label:'Use the selected units',dialog:'Study area'},
   {click:'#area-dialog #config-apply',label:'Apply',dialog:'Study area'},

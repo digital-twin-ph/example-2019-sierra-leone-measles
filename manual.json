@@ -1424,7 +1424,7 @@
     },
     {
      "file": "area-file-input",
-     "label": "Choose a GeoJSON file…",
+     "label": "Choose a boundary file…",
      "path": "data/districts-cod-ab.geojson",
      "repo": true,
      "dialog": "Study area"
