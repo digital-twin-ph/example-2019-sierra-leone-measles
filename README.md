@@ -57,7 +57,11 @@ definition.
 
 **What it says about itself, as found:** about 18% of rows have no residential district; most clinical fields are
 empty for most rows (a lab result for 570 of 2,606); one age over 100 comes from a date of birth entered in 1904; one onset
-falls before 2019, in 2017. These are kept as found, to be named as data quality findings, not repaired.
+falls before 2019, in 2017, and one after 2023: SL-1665's onset, 22 December 2025, is three years after it was seen, on 7
+November 2022. Swapping and moving keep each record's dates at its own distances and move a visit by a week at most,
+so a gap of three years came with the record; the original is not kept here to say more. Among the specimens, one is
+dated 2012 and one 2018, and two results are released before their specimen was collected. These are kept as found,
+to be named as data quality findings, not repaired.
 
 **The districts, for rates and maps:**
 
@@ -74,7 +78,8 @@ falls before 2019, in 2017. These are kept as found, to be named as data quality
 
 Open [fieldwork-project.json.gz](fieldwork-project.json.gz) in Fieldwork, or build it from an empty canvas by following
 [manual.json](manual.json), which Fieldwork shows in its Manual tab. Each reads the line list from this repository at
-a fixed commit.
+a fixed commit. The manual covers the first four; the heat map and the laboratory's turnaround are not in it yet.
+The turnaround is rebuilt from an empty canvas by Fieldwork's `tests/sierra-leone-time-to-event-from-scratch.browser.mjs`.
 
 | Workflow | What it shows |
 | --- | --- |
@@ -83,6 +88,7 @@ a fixed commit.
 | Where were cases most frequent for the people living there? | Cases per 100,000 people by district, over WorldPop's 2021 estimate, on OCHA's districts. The line list writes "Bo District" and OCHA "Bo", and Falaba is "Fabala": Relate drops the word District and allows for spelling, and shows each match before it is applied. Cases with no residential district are left out of the rates, and Relate says how many |
 | Who were the cases? | Cases by sex, and by age band and sex in one panel per sex: 0 (under one year), 1 to 4, 5 to 9, 10 to 14, 15 and over, as Apply ruleset bands the age in whole years. By sex: 1,310 male, 1,291 female, 5 not recorded. By band: 546, 1,329, 458, 102 and 164; the 7 cases with no age get no band, and are shown as such |
 | Which districts had cases, and when? | Suspected cases by residential district and month of onset, 2019 to 2023, as a heat map: one row per district, one column per month, darker where there were more. Cases with no residential district are a row of their own, "Residential District blank". Cases with no onset, or one outside 2019 to 2023, are left out by Select rows, which says how many |
+| How long did a specimen wait for its result, and did it change by year? | Days from the specimen's collection to its result's release, for the 750 specimens collected in 2019 to 2023 (Select rows leaves out one dated 2012, one 2018 and one 2024). A result of Positive, Negative or Indeterminate is the event. The 239 specimens with no release date are followed to 8 April 2024, the file's last release, and censored there, so the third that never had a result stays in view: dropping them would make turnaround look about twice as fast. Time to event leaves out 4, and names them: 2 with a result and no release date, 2 released before they were collected. One Kaplan–Meier curve per year collected (Apply ruleset's year of a date), with the log-rank test. Median 21 days in 2019, 7 days in 2020 to 2022, 28 days in 2023, the second wave; chi-square 16.74 on 4 degrees of freedom, p = 0.002. Every date is the Monday of its week, so each interval is a whole number of weeks and may be up to 6 days off; the medians are weeks for that reason. Checked against lifelines on the same 746 specimens: counts, person-days, medians, the risks by days 7, 14 and 28 and the test agree; the intervals were not compared |
 
 **Not yet:** the case classification by WHO's definition, which waits on the FETP's data dictionary for one column.
 
