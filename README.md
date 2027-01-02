@@ -1,8 +1,8 @@
 # Measles in Sierra Leone, 2019 to 2023: a semi-synthetic teaching file
 
-A worked example for [Fieldwork](https://github.com/fieldwork-app/fieldwork): six workflows over the data (four in
-its manual, plus the district-by-month heat map and laboratory specimen turnaround), a six-chapter Story Map with three
-Explore stops, a six-figure Gallery, and an illustrative WHO-style Situation Report draft.
+A worked example for [Fieldwork](https://github.com/fieldwork-app/fieldwork): six workflows over the data, every one
+of them written out click by click in its manual, a six-chapter Story Map with three Explore stops, a six-figure
+Gallery, and an illustrative WHO-style Situation Report draft.
 
 **This is not surveillance data, and no row is a person.** It is made from a measles line list that the Sierra Leone
 Field Epidemiology Training Program (FETP) produced for training. Before anything was kept here it was de-identified

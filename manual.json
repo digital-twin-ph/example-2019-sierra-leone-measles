@@ -2129,6 +2129,813 @@
      "check": "Cases by age and sex"
     }
    ]
+  },
+  {
+   "name": "Which districts had cases, and when?",
+   "steps": [
+    {
+     "click": "#add-workflow",
+     "label": "Add workflow",
+     "view": "workflow"
+    },
+    {
+     "fill": "workflow-name-edit",
+     "view": "project",
+     "label": "This workflow’s name — the question it answers",
+     "value": "Which districts had cases, and when?"
+    },
+    {
+     "note": "The epidemic curve is the whole country at once: a month in which three districts reported together looks like a month in which one reported three times as much. Count each district’s cases in each month and read them as a heat map — one row per district, the months along the top — and a district’s own worst months stand out beside its neighbours’."
+    },
+    {
+     "add": "table_input",
+     "as": "cases"
+    },
+    {
+     "select": "cases"
+    },
+    {
+     "fill": "table-label",
+     "label": "Label",
+     "value": "The line list: each case, its district and its onset"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Tabular data"
+    },
+    {
+     "click": "#table-tab-remote",
+     "label": "From an address",
+     "dialog": "Tabular data"
+    },
+    {
+     "fill": "table-url",
+     "label": "URL of a CSV, Stata file or zip",
+     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2019-sierra-leone-measles/5afe80c9d30b02e53fa3cc682be8ce10be74ef5a/data/measles-sierra-leone-semisynthetic.csv",
+     "dialog": "Tabular data"
+    },
+    {
+     "click": "#table-fetch",
+     "label": "Fetch",
+     "dialog": "Tabular data"
+    },
+    {
+     "choose": "table-shape",
+     "label": "Shape of the file",
+     "value": "long",
+     "shown": "Long",
+     "dialog": "Tabular data"
+    },
+    {
+     "choose": "table-value",
+     "label": "Value column",
+     "value": "Age (years)",
+     "dialog": "Tabular data"
+    },
+    {
+     "click": "#table-keys-choose",
+     "label": "Include these columns…",
+     "dialog": "Tabular data",
+     "opens": "Key columns"
+    },
+    {
+     "fill": "table-keys-paste",
+     "label": "Columns to keep, pasted or typed",
+     "value": "Case number, Organisation unit name, Residential District, Sex, Onset/Start date, Date seen at Health Facility/Community, LRS Specimen test 01 - result",
+     "dialog": "Key columns"
+    },
+    {
+     "click": "#table-keys-keep",
+     "label": "Keep these",
+     "dialog": "Key columns"
+    },
+    {
+     "click": "#table-keys-done",
+     "label": "Done",
+     "dialog": "Key columns"
+    },
+    {
+     "fill": "table-unit",
+     "label": "Unit of the value",
+     "value": "years",
+     "dialog": "Tabular data"
+    },
+    {
+     "click": "#table-dialog #config-apply",
+     "label": "Apply",
+     "dialog": "Tabular data"
+    },
+    {
+     "note": "The same five years as the epidemic curve: two onsets fall outside the visits’ span, in 2017 and 2025, and 389 cases have no onset at all. The step says how many it leaves out."
+    },
+    {
+     "add": "select_rows",
+     "as": "onset"
+    },
+    {
+     "connect": {
+      "from": "cases",
+      "to": "onset",
+      "port": "records"
+     }
+    },
+    {
+     "select": "onset"
+    },
+    {
+     "fill": "select-label",
+     "label": "Label",
+     "value": "Cases with an onset in 2019 to 2023"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Select rows by value"
+    },
+    {
+     "choose": "select-key",
+     "label": "Key column to choose by",
+     "value": "Onset/Start date",
+     "dialog": "Select rows by value"
+    },
+    {
+     "choose": "select-mode",
+     "label": "Keep",
+     "value": "range",
+     "shown": "A range of dates",
+     "dialog": "Select rows by value"
+    },
+    {
+     "fill": "select-from",
+     "label": "From",
+     "value": "2019-01-01",
+     "dialog": "Select rows by value"
+    },
+    {
+     "fill": "select-to",
+     "label": "To",
+     "value": "2023-12-31",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Select rows by value"
+    },
+    {
+     "note": "A line list has no count in it. Count its rows by onset date and district together: each row of the table that comes out is one district on one day."
+    },
+    {
+     "add": "group_table",
+     "as": "by-day"
+    },
+    {
+     "connect": {
+      "from": "onset",
+      "to": "by-day",
+      "port": "records"
+     }
+    },
+    {
+     "select": "by-day"
+    },
+    {
+     "fill": "group-label",
+     "label": "Label",
+     "value": "Cases counted by district and day of onset"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Total within groups"
+    },
+    {
+     "tick": "group-keep",
+     "label": "Key columns to keep",
+     "values": [
+      "Onset/Start date",
+      "Residential District"
+     ],
+     "dialog": "Total within groups"
+    },
+    {
+     "choose": "group-aggregate",
+     "label": "Aggregate",
+     "value": "count",
+     "shown": "Count rows",
+     "dialog": "Total within groups"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Total within groups"
+    },
+    {
+     "note": "Cases by period counts those daily rows into months. Counting each value of the district column keeps the districts apart, so what comes out is a count for every district in every month — the rows and columns of the heat map."
+    },
+    {
+     "add": "case_series",
+     "as": "by-month"
+    },
+    {
+     "select": "by-month"
+    },
+    {
+     "fill": "series-label",
+     "label": "Label",
+     "value": "Cases by month, counted for each district"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Cases by period"
+    },
+    {
+     "choose": "series-input",
+     "label": "Records arrive as",
+     "value": "table",
+     "shown": "a table, each row a count",
+     "dialog": "Cases by period"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Cases by period"
+    },
+    {
+     "connect": {
+      "from": "by-day",
+      "to": "by-month",
+      "port": "cases"
+     }
+    },
+    {
+     "select": "by-month"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Cases by period"
+    },
+    {
+     "fill": "series-date",
+     "label": "Date column",
+     "value": "Onset/Start date",
+     "dialog": "Cases by period"
+    },
+    {
+     "choose": "series-kind",
+     "label": "Which date is it?",
+     "value": "onset",
+     "dialog": "Cases by period"
+    },
+    {
+     "choose": "series-period",
+     "label": "Period",
+     "value": "month",
+     "shown": "month",
+     "dialog": "Cases by period"
+    },
+    {
+     "fill": "series-split",
+     "label": "Count each value of (optional)",
+     "value": "Residential District",
+     "dialog": "Cases by period"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Cases by period"
+    },
+    {
+     "note": "Run it once before choosing what to draw: Draw names the forms the table that arrived suits, and a heat map is one of them only once the series has been counted for each district."
+    },
+    {
+     "add": "chart_output",
+     "as": "heat"
+    },
+    {
+     "connect": {
+      "from": "by-month",
+      "to": "heat",
+      "port": "records"
+     }
+    },
+    {
+     "select": "heat"
+    },
+    {
+     "fill": "chart-label",
+     "label": "Label",
+     "value": "Cases by district and month"
+    },
+    {
+     "run": true
+    },
+    {
+     "select": "heat"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Chart"
+    },
+    {
+     "choose": "chart-series-figure",
+     "label": "Draw",
+     "value": "heatmap",
+     "shown": "When, and which ones? Heat map",
+     "dialog": "Chart"
+    },
+    {
+     "choose": "chart-points-rows",
+     "label": "One row for each",
+     "value": "Residential District",
+     "dialog": "Chart"
+    },
+    {
+     "choose": "chart-points-along",
+     "label": "Along the top",
+     "value": "period",
+     "dialog": "Chart"
+    },
+    {
+     "choose": "chart-points-pickBy",
+     "label": "Pick out",
+     "value": "Residential District",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-title",
+     "label": "Chart title",
+     "value": "Suspected measles cases by residential district and month of onset, Sierra Leone, 2019 to 2023",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-subtitle",
+     "label": "Subtitle / context",
+     "value": "Every notified suspected case with an onset date in 2019 to 2023. Semi-synthetic: each date moved by up to a week, so a case near a month boundary may sit in the next.",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-source-note",
+     "label": "Source / method note",
+     "value": "Sierra Leone FETP line list, de-identified and made semi-synthetic for teaching (example-2019-sierra-leone-measles). Suspected cases, not confirmed ones.",
+     "dialog": "Chart"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Chart"
+    },
+    {
+     "run": true
+    },
+    {
+     "see": "the darkest cells in the districts worst hit, and the months they were worst",
+     "check": "Cases by district and month"
+    }
+   ]
+  },
+  {
+   "name": "How long did a specimen wait for its result, and did it change by year?",
+   "steps": [
+    {
+     "click": "#add-workflow",
+     "label": "Add workflow",
+     "view": "workflow"
+    },
+    {
+     "fill": "workflow-name-edit",
+     "view": "project",
+     "label": "This workflow’s name — the question it answers",
+     "value": "How long did a specimen wait for its result, and did it change by year?"
+    },
+    {
+     "note": "A case is confirmed by a laboratory result, and the wait for it is the wait to act. The file dates both ends: when the specimen was collected, and when its result was released. Those still without a result on the day the data were cut are not waits of zero days and are not dropped — they are censored, counted for as long as they were watched."
+    },
+    {
+     "add": "table_input",
+     "as": "list"
+    },
+    {
+     "select": "list"
+    },
+    {
+     "fill": "table-label",
+     "label": "Label",
+     "value": "The line list: each specimen, its result and its release"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Tabular data"
+    },
+    {
+     "click": "#table-tab-remote",
+     "label": "From an address",
+     "dialog": "Tabular data"
+    },
+    {
+     "fill": "table-url",
+     "label": "URL of a CSV, Stata file or zip",
+     "value": "https://raw.githubusercontent.com/digital-twin-ph/example-2019-sierra-leone-measles/5afe80c9d30b02e53fa3cc682be8ce10be74ef5a/data/measles-sierra-leone-semisynthetic.csv",
+     "dialog": "Tabular data"
+    },
+    {
+     "click": "#table-fetch",
+     "label": "Fetch",
+     "dialog": "Tabular data"
+    },
+    {
+     "choose": "table-shape",
+     "label": "Shape of the file",
+     "value": "long",
+     "shown": "Long",
+     "dialog": "Tabular data"
+    },
+    {
+     "choose": "table-value",
+     "label": "Value column",
+     "value": "Age (years)",
+     "dialog": "Tabular data"
+    },
+    {
+     "click": "#table-keys-choose",
+     "label": "Include these columns…",
+     "dialog": "Tabular data",
+     "opens": "Key columns"
+    },
+    {
+     "fill": "table-keys-paste",
+     "label": "Columns to keep, pasted or typed",
+     "value": "Case number, LRQ Specimen 1 collected (date/time), LRS Specimen test 01 - result, LRS Specimen test 01 - result released date, Residential District",
+     "dialog": "Key columns"
+    },
+    {
+     "click": "#table-keys-keep",
+     "label": "Keep these",
+     "dialog": "Key columns"
+    },
+    {
+     "click": "#table-keys-done",
+     "label": "Done",
+     "dialog": "Key columns"
+    },
+    {
+     "click": "#table-dialog #config-apply",
+     "label": "Apply",
+     "dialog": "Tabular data"
+    },
+    {
+     "note": "The year each specimen was collected, written by a rule as a part of its date — one curve per year needs a column to split on, and the file has none."
+    },
+    {
+     "add": "apply_ruleset",
+     "as": "year"
+    },
+    {
+     "select": "year"
+    },
+    {
+     "fill": "ruleset-label",
+     "label": "Label",
+     "value": "The year each specimen was collected"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Apply ruleset"
+    },
+    {
+     "choose": "ruleset-choice",
+     "label": "Ruleset",
+     "value": "authored",
+     "shown": "Write rules for this step",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#ruleset-config #config-apply",
+     "label": "Apply",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor #config-apply",
+     "label": "Apply",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "connect": {
+      "from": "list",
+      "to": "year",
+      "port": "subjects"
+     }
+    },
+    {
+     "select": "year"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor-add-every",
+     "label": "+ Add a value computed for every record",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-then=\"0\"][data-part=\"then-kind\"]",
+     "label": "Kind of conclusion",
+     "value": "date-part",
+     "shown": "a part of a date",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "fill": "[data-rule=\"0\"][data-then=\"0\"][data-part=\"column\"]",
+     "label": "New column",
+     "value": "year collected",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-then=\"0\"][data-part=\"dp-part\"]",
+     "label": "Part of the date",
+     "value": "year",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "choose": "[data-rule=\"0\"][data-then=\"0\"][data-part=\"dp-date\"]",
+     "label": "Date column",
+     "value": "fwa:LRQSpecimen1CollectedDateTime",
+     "shown": "LRQ Specimen 1 collected (date/time)",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "click": "#rule-editor #config-apply",
+     "label": "Apply",
+     "dialog": "Apply ruleset"
+    },
+    {
+     "note": "The specimens collected in 2019 to 2023: one dated 2012, one 2018 and one 2024 are left out, and the step says so."
+    },
+    {
+     "add": "select_rows",
+     "as": "kept"
+    },
+    {
+     "connect": {
+      "from": "year",
+      "to": "kept",
+      "port": "records"
+     }
+    },
+    {
+     "select": "kept"
+    },
+    {
+     "fill": "select-label",
+     "label": "Label",
+     "value": "Specimens collected in 2019 to 2023"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Select rows by value"
+    },
+    {
+     "choose": "select-key",
+     "label": "Key column to choose by",
+     "value": "LRQ Specimen 1 collected (date/time)",
+     "dialog": "Select rows by value"
+    },
+    {
+     "choose": "select-mode",
+     "label": "Keep",
+     "value": "range",
+     "shown": "A range of dates",
+     "dialog": "Select rows by value"
+    },
+    {
+     "fill": "select-from",
+     "label": "From",
+     "value": "2019-01-01",
+     "dialog": "Select rows by value"
+    },
+    {
+     "fill": "select-to",
+     "label": "To",
+     "value": "2023-12-31",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Select rows by value"
+    },
+    {
+     "add": "table_output",
+     "as": "each"
+    },
+    {
+     "connect": {
+      "from": "kept",
+      "to": "each",
+      "port": "table"
+     }
+    },
+    {
+     "select": "each"
+    },
+    {
+     "fill": "table-label",
+     "label": "Label",
+     "value": "Each specimen with the year it was collected"
+    },
+    {
+     "run": true
+    },
+    {
+     "note": "Time to event counts the days between the two dates. The values that mean a result came back are ticked from the result column’s own values, which the run above listed; follow-up ends on the day the data were cut, so a specimen with no result is watched to that day and then censored."
+    },
+    {
+     "add": "time_to_event",
+     "as": "wait"
+    },
+    {
+     "connect": {
+      "from": "kept",
+      "to": "wait",
+      "port": "records"
+     }
+    },
+    {
+     "select": "wait"
+    },
+    {
+     "fill": "tte-label",
+     "label": "Label",
+     "value": "Days from collection to release, one curve per year"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Time to event"
+    },
+    {
+     "choose": "tte-time-from",
+     "label": "Time is counted from",
+     "value": "dates",
+     "shown": "A start date and an end date",
+     "dialog": "Time to event"
+    },
+    {
+     "choose": "tte-start",
+     "label": "Time starts at",
+     "value": "LRQ Specimen 1 collected (date/time)",
+     "dialog": "Time to event"
+    },
+    {
+     "choose": "tte-end",
+     "label": "Time ends at",
+     "value": "LRS Specimen test 01 - result released date",
+     "dialog": "Time to event"
+    },
+    {
+     "choose": "tte-event",
+     "label": "The event is recorded in",
+     "value": "LRS Specimen test 01 - result",
+     "dialog": "Time to event"
+    },
+    {
+     "click": "label:has([data-tte-event-value=\"Indeterminate\"])",
+     "label": "Indeterminate",
+     "dialog": "Time to event"
+    },
+    {
+     "click": "label:has([data-tte-event-value=\"Negative\"])",
+     "label": "Negative",
+     "dialog": "Time to event"
+    },
+    {
+     "click": "label:has([data-tte-event-value=\"Positive\"])",
+     "label": "Positive",
+     "dialog": "Time to event"
+    },
+    {
+     "fill": "tte-follow-up",
+     "label": "Follow-up ends on (optional)",
+     "value": "2024-04-08",
+     "dialog": "Time to event"
+    },
+    {
+     "choose": "tte-group",
+     "label": "One curve per value of",
+     "value": "year collected",
+     "dialog": "Time to event"
+    },
+    {
+     "fill": "tte-days",
+     "label": "The risk by these days (optional)",
+     "value": "7, 14, 28",
+     "dialog": "Time to event"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Time to event"
+    },
+    {
+     "add": "chart_output",
+     "as": "curves"
+    },
+    {
+     "connect": {
+      "from": "wait",
+      "to": "curves",
+      "port": "records"
+     }
+    },
+    {
+     "select": "curves"
+    },
+    {
+     "fill": "chart-label",
+     "label": "Label",
+     "value": "Kaplan–Meier curves as steps, with their 95% range"
+    },
+    {
+     "run": true
+    },
+    {
+     "select": "curves"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Chart"
+    },
+    {
+     "choose": "chart-figure",
+     "label": "Draw",
+     "value": "band",
+     "shown": "Middle line and its range",
+     "dialog": "Chart"
+    },
+    {
+     "choose": "chart-points-along",
+     "label": "Along the bottom",
+     "value": "day",
+     "dialog": "Chart"
+    },
+    {
+     "choose": "chart-points-bandLow",
+     "label": "The low, a column",
+     "value": "lower 95%",
+     "dialog": "Chart"
+    },
+    {
+     "choose": "chart-points-bandMid",
+     "label": "The middle, a column, drawn as the line",
+     "value": "survival",
+     "dialog": "Chart"
+    },
+    {
+     "choose": "chart-points-bandHigh",
+     "label": "The high, a column",
+     "value": "upper 95%",
+     "dialog": "Chart"
+    },
+    {
+     "choose": "chart-points-colourBy",
+     "label": "Colour by",
+     "value": "year collected",
+     "dialog": "Chart"
+    },
+    {
+     "click": "label:has(#chart-points-steps)",
+     "label": "As steps",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-title",
+     "label": "Chart title",
+     "value": "Specimens still waiting for a result, by year collected, measles, Sierra Leone, 2019 to 2023",
+     "dialog": "Chart"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Chart"
+    },
+    {
+     "run": true
+    },
+    {
+     "see": "half of 2020 to 2022’s specimens resulted within a week, and 2019’s and 2023’s taking three and four",
+     "check": "Kaplan–Meier curves as steps, with their 95% range"
+    }
+   ]
   }
  ]
 }
